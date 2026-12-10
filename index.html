@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIÁM SÁT BỨC XẠ TRỰC TUYẾN</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon-512.png">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="row">
+        <h1 id="stationTitle">TRẠM --</h1>
+        <span id="connBadge" class="badge">Chờ kết nối</span>
+        <span id="alarmBadge" class="badge" hidden>Bình thường</span>
+      </div>
+      <div class="meta">
+        <span>Giờ hệ thống: <strong id="sysClock">--:--:--</strong></span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="row">
+        <label for="apiURL">Cổng API:</label>
+        <input type="url" id="apiURL" required placeholder="Nhập địa chỉ API...">
+        <button type="button" id="btnAPPLY">ÁP DỤNG</button>
+      </div>
+      <div class="row">
+        <button type="button" id="btnCLEAR" disabled>Xóa dữ liệu</button>
+        <button type="button" id="btnCSV" disabled>Xuất CSV</button>
+      </div>
+    </section>
+
+    <section id="metrics" class="metrics"></section>
+
+    <main class="content">
+      <div class="left-col">
+        <section class="box chart-box">
+          <div class="box-head">
+            <div id="chartTabs" class="row"></div>
+            <div class="row">
+              <label for="limitInput" id="limitLabel">Ngưỡng:</label>
+              <input type="number" id="limitInput" min="0" step="any" placeholder="Chưa đặt">
+            </div>
+          </div>
+          <div class="chart-area">
+            <canvas id="chart"></canvas>
+          </div>
+        </section>
+
+        <section class="box log-box">
+          <div class="box-head">
+            <h2 class="log-title">Nhật ký sự kiện</h2>
+            <button type="button" id="btnEXPORTLOG">Xuất tệp</button>
+          </div>
+          <ul id="eventLog" class="log-list"></ul>
+        </section>
+      </div>
+
+      <section class="box">
+        <div class="box-head">
+          <h2>Dữ liệu gần nhất</h2>
+          <span id="countInfo">Tổng mẫu: 0</span>
+        </div>
+        <div class="table-area">
+          <table>
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="stats-bar">
+          <div class="stat"><span id="maxLabel">Cực đại</span><strong id="vMax">--</strong></div>
+          <div class="stat"><span id="meanLabel">Trung bình</span><strong id="vMean">--</strong></div>
+          <div class="stat"><span id="minLabel">Cực tiểu</span><strong id="vMin">--</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="app.js"></script>
+</body>
+</html>
